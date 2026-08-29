@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Ava — Voice Support Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --navy: #1f2a44;
+    --bg: #f4f6fb;
+    --bubble-bot: #ffffff;
+    --bubble-user: #1f2a44;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .app {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 20px;
+  }
+  header h1 { font-size: 18px; margin: 0; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.75; }
+
+  #transcript {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+  .bot { align-self: flex-start; background: var(--bubble-bot); border: 1px solid #e5e8f0; color: #222; }
+  .user { align-self: flex-end; background: var(--bubble-user); color: #fff; }
+  .status { align-self: center; font-size: 12px; color: #999; font-style: italic; }
+
+  footer {
+    padding: 14px 16px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  #textInput {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+  }
+  button {
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #sendBtn { background: var(--navy); color: #fff; border-radius: 20px; width: auto; padding: 0 16px; }
+  #micBtn { background: #eef0f6; color: var(--navy); }
+  #micBtn.recording { background: #e14b4b; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎙️ Ava — Voice Support Assistant</h1>
+      <p>STT → LLM (prompt-engineered) → TTS demo, built for conversational-AI practice</p>
+    </header>
+    <div id="transcript"></div>
+    <footer>
+      <button id="micBtn" title="Hold to talk">🎤</button>
+      <input id="textInput" type="text" placeholder="Or type a message..." />
+      <button id="sendBtn">Send</button>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
